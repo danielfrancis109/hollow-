@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const [,, url, out] = process.argv;
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  const logs = [];
+  p.on('console', m => logs.push(m.type() + ': ' + m.text()));
+  p.on('pageerror', e => logs.push('pageerror: ' + e.message));
+  await p.goto(url, { waitUntil: 'networkidle' });
+  await p.waitForTimeout(2000);
+  await p.screenshot({ path: out + '-a.png' });
+  await p.getByRole('button', { name: 'Play' }).click();
+  await p.waitForTimeout(1000);
+  await p.screenshot({ path: out + '-b.png' });
+  await p.keyboard.press('1');
+  await p.waitForTimeout(6000);
+  await p.screenshot({ path: out + '-c.png' });
+  const st = await p.evaluate(() => { const g = window.__game; return g ? { pitch: g.pitch, yaw: g.yaw, pos: g.pos } : null; });
+  console.log(JSON.stringify(st)); console.log(logs.slice(0,20).join('\n'));
+  await b.close();
+})();
