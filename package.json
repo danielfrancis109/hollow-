@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "dev:3d": "vite --config fps.vite.config.ts",
-    "build:3d": "vite build --config fps.vite.config.ts"
+    "build:3d": "vite build --config fps.vite.config.ts",
+    "build:ios": "vite build -c spa.vite.config.ts --outDir ../dist-ios --emptyOutDir && cap sync ios"
   },
   "dependencies": {
     "@capacitor/cli": "^8.5.1",

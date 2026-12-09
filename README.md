@@ -30,6 +30,21 @@ This repo holds both versions of the game in one codebase:
   🎨 Painted and 🧊 Original 3D (the page reloads; the choice is remembered). You can also link straight
   to it with `?look=3d`. Set `VITE_PAINTED=0` at build time to make 3D the default instead.
 
+## iOS app (App Store)
+
+The iOS app bundles the whole game (no website needed, works offline). You need a Mac with Xcode
+and an Apple Developer account.
+
+```sh
+npm i
+cp .env.example .env   # fill in the Supabase values
+npm run build:ios      # builds the game into dist-ios and copies it into the Xcode project
+open ios/App/App.xcodeproj
+```
+
+In Xcode: pick your Team under Signing & Capabilities, then Product → Archive → Distribute App →
+App Store Connect.
+
 ## Built with
 
 - TanStack Start

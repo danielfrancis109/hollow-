@@ -36,3 +36,5 @@ ios/App/Pods
 ios/App/build
 
 .env
+
+dist-ios
