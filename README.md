@@ -26,7 +26,9 @@ npm run dev
 This repo holds both versions of the game in one codebase:
 
 - **Hollow Run Hero (painted 2.5D)** is the default. `npm run dev` and `npm run build` give you this one.
-- **Hollow Run (full 3D)** builds when `VITE_PAINTED=0` is set, for example `VITE_PAINTED=0 npm run build`.
+- **Hollow Run (original 3D)** is one tap away: the **Style** switch on the main menu flips between
+  🎨 Painted and 🧊 Original 3D (the page reloads; the choice is remembered). You can also link straight
+  to it with `?look=3d`. Set `VITE_PAINTED=0` at build time to make 3D the default instead.
 
 ## Built with
 
