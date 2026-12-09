@@ -10,7 +10,7 @@ import { HowToPlay } from "@/components/game/HowToPlay";
 import { spriteUrl } from "@/game/sprites";
 import keyartWide from "@/assets/keyart-wide.png.asset.json";
 import coinArt from "@/assets/pickup-coin.png";
-import { PAINTED, setLook } from "@/game/painted";
+import { LOOK_LOCKED, PAINTED, setLook } from "@/game/painted";
 import { PaintedTitle } from "@/components/game/PaintedScreens";
 import xpArt from "@/assets/pickup-xp.png";
 
@@ -118,28 +118,37 @@ function TitleScreen() {
           </div>
         </section>
 
-        {/* pick the look: the painted Hollow Run Hero or the original 3D game */}
-        <div className="mt-3 flex items-center gap-2" role="group" aria-label="Game style">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Style</span>
-          <div className="flex flex-1 rounded-full border border-border/70 bg-card/70 p-0.5">
-            {([
-              [true, "🎨 Painted"],
-              [false, "🧊 Original 3D"],
-            ] as const).map(([p, label]) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={PAINTED === p}
-                onClick={() => setLook(p)}
-                className={`flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-colors ${
-                  PAINTED === p ? "bg-primary text-primary-foreground shadow" : "text-muted-foreground"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+        {/* pick the look: the painted Hollow Run Hero or the original 3D game.
+            A locked host build (VITE_LOCK_PAINTED=1) does not offer 3D. */}
+        {!LOOK_LOCKED && (
+          <div className="mt-3 flex items-center gap-2" role="group" aria-label="Game style">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              Style
+            </span>
+            <div className="flex flex-1 rounded-full border border-border/70 bg-card/70 p-0.5">
+              {(
+                [
+                  [true, "🎨 Painted"],
+                  [false, "🧊 Original 3D"],
+                ] as const
+              ).map(([p, label]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={PAINTED === p}
+                  onClick={() => setLook(p)}
+                  className={`flex-1 rounded-full px-3 py-1.5 text-xs font-black transition-colors ${
+                    PAINTED === p
+                      ? "bg-primary text-primary-foreground shadow"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* lobby board: one screen, everything reachable as a tile */}
         <nav className="mt-4 grid grid-cols-3 gap-2">
