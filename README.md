@@ -32,6 +32,12 @@ This repo holds both versions of the game in one codebase:
 
 ## iOS app (App Store)
 
+**No Mac needed:** the GitHub Action `iOS App Store build` builds, signs and uploads the app for
+you. Setup, store listing text, screenshots and privacy answers are in
+[`store/APP_STORE.md`](store/APP_STORE.md).
+
+To build on your own Mac instead:
+
 The iOS app bundles the whole game (no website needed, works offline). You need a Mac with Xcode
 and an Apple Developer account.
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
+import { NATIVE } from "@/lib/native";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/use-profile";
@@ -25,8 +26,13 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: IntroScreen,
+  // the app has no sign-in: progress lives on the device, so home is the main menu
+  component: NATIVE ? NativeHome : IntroScreen,
 });
+
+function NativeHome() {
+  return <Navigate to="/menu" replace />;
+}
 
 function IntroScreen() {
   const navigate = useNavigate();

@@ -9,6 +9,7 @@ import { useProfile } from "@/hooks/use-profile";
 import { PageBackdrop } from "@/components/game/ui";
 import { DIFFS, loadDiff, saveDiff, type DiffId } from "@/game/difficulty";
 import { PlayOptions } from "@/components/game/PlayOptions";
+import { NATIVE } from "@/lib/native";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -114,6 +115,14 @@ function SettingsScreen() {
           </Link>
         </header>
 
+        {NATIVE ? (
+          <section className="hr-panel mt-4 p-4">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-primary">Progress</h2>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Your progress is saved on this device. No account needed.
+            </p>
+          </section>
+        ) : (
         <section className="hr-panel mt-4 p-4">
           <h2 className="text-xs font-bold uppercase tracking-widest text-primary">Account</h2>
           <p className="mt-2 font-mono text-[11px] text-muted-foreground">
@@ -141,6 +150,7 @@ function SettingsScreen() {
             )}
           </div>
         </section>
+        )}
 
         <section className="hr-panel mt-4 p-4">
           <h2 className="text-xs font-bold uppercase tracking-widest text-primary">Difficulty</h2>
