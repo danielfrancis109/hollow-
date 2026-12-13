@@ -20,12 +20,11 @@ Everything App Store Connect asks for, ready to paste.
    | `ASC_KEY_P8` | open the `.p8` file in a text editor and paste all of it |
    | `DOT_ENV` | the contents of your `.env` file (Supabase settings) |
 
-   Optional: under the **Variables** tab add `APP_VERSION` (e.g. `1.0`). Raise it for each
-   new App Store release (1.1, 1.2 …).
-4. **The app record** — App Store Connect → Apps → **+** → New App: platform iOS, name
-   "Hollow Run" (or your choice if taken), bundle ID **cloud.barkbeat.hollowrun**, SKU `hollowrun`.
-   If you already have a Hollow Run app, skip this — the build will be added to it as long as it
-   uses the same bundle ID.
+   Nothing else to set: the build looks up the live Hollow Run app (App Store id 6808845340),
+   reuses its bundle ID and ships the next version (e.g. live 1.2 → this build 1.3). To force a
+   version, add `APP_VERSION` under the **Variables** tab.
+4. **The update** — App Store Connect → Apps → Hollow Run → **+ Version or Platform** → iOS, and
+   enter the same version number the build used (shown in the Actions log line "Shipping version …").
 
 ## 2. Build and upload
 
@@ -85,7 +84,14 @@ Answer **Infrequent/Mild** for *Cartoon or Fantasy Violence*, **None** for every
 no in-app purchases, no gambling, no user-generated content, no unrestricted web access.
 Expected rating: **9+**.
 
-## 7. Review notes (App Review Information)
+## 7. What's New in This Version
+
+> A big update! Hollow Run now runs fully on your device and works offline. New hand-painted look
+> (switch back to classic 3D any time from the menu), a reworked Hollow Bazaar with VIP customers,
+> express orders and a caravan journey, and a Shadow Labyrinth packed with dashes, power-ups,
+> chests, traps, teleporters and three-star rounds. Sign-in is no longer needed.
+
+## 8. Review notes (App Review Information)
 
 > No login is required. Tap PLAY NOW, then Campaign to start. The Style switch on the main menu
 > swaps between the painted look and full 3D. All progress is stored locally on the device.
