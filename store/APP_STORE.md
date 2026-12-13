@@ -89,7 +89,11 @@ Expected rating: **9+**.
 > A big update! Hollow Run now runs fully on your device and works offline. New hand-painted look
 > (switch back to classic 3D any time from the menu), a reworked Hollow Bazaar with VIP customers,
 > express orders and a caravan journey, and a Shadow Labyrinth packed with dashes, power-ups,
-> chests, traps, teleporters and three-star rounds. Sign-in is no longer needed.
+> chests, traps, teleporters and three-star rounds. Sign-in is no longer needed: your progress is
+> now saved on your device.
+>
+> Please note: this update starts everyone on a fresh adventure, so earlier progress does not carry
+> over. Thank you for playing!
 
 ## 8. Review notes (App Review Information)
 
