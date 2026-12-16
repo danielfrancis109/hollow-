@@ -43,6 +43,23 @@ function substitute(name: string) {
   return local.find((f) => f.startsWith("sprite-")) ?? local[0];
 }
 
+/** Static hosts have no Lovable/Supabase credentials. Swap the client so guest play still boots. */
+const guestSupabase: Plugin = {
+  name: "guest-supabase",
+  enforce: "pre",
+  resolveId(source) {
+    const spec = source.replace(/\\/g, "/");
+    if (
+      spec === "@/integrations/supabase/client" ||
+      spec.endsWith("/integrations/supabase/client") ||
+      spec.endsWith("/supabase/client")
+    ) {
+      return path.resolve(__dirname, "spa/guest-supabase.ts");
+    }
+    return null;
+  },
+};
+
 const hostedAssets: Plugin = {
   name: "hosted-asset-stand-ins",
   enforce: "pre",
@@ -66,7 +83,7 @@ export default defineConfig({
   root: path.resolve(__dirname, "spa"),
   base: "./",
   envDir: __dirname,
-  plugins: [hostedAssets, react(), tailwindcss()],
+  plugins: [guestSupabase, hostedAssets, react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   build: {
     outDir: path.resolve(__dirname, "../spa-dist"),
