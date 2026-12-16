@@ -14,8 +14,8 @@ import { Route as RootRoute } from "../src/routes/__root";
 const router = createRouter({
   routeTree,
   context: { queryClient: new QueryClient() },
-  // skip the Google sign-in landing page: play as a guest from the main menu
-  history: createMemoryHistory({ initialEntries: ["/menu"] }),
+  // open on the original "Enter the Hollow" title screen, which leads to the menu
+  history: createMemoryHistory({ initialEntries: ["/"] }),
 });
 
 createRoot(document.getElementById("app")!).render(<RouterProvider router={router} />);

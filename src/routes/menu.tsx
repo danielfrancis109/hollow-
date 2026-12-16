@@ -9,6 +9,7 @@ import { Gauge, PageBackdrop } from "@/components/game/ui";
 import { HowToPlay } from "@/components/game/HowToPlay";
 import { spriteUrl } from "@/game/sprites";
 import keyartWide from "@/assets/keyart-wide.png.asset.json";
+import campaignArt from "@/assets/keyart-intro.jpg";
 import coinArt from "@/assets/pickup-coin.png";
 import { PAINTED, setLook } from "@/game/painted";
 import { PaintedTitle } from "@/components/game/PaintedScreens";
@@ -145,11 +146,19 @@ function TitleScreen() {
         <nav className="mt-4 grid grid-cols-3 gap-2">
           <Link
             to="/campaign"
-            className="col-span-2 row-span-2 flex flex-col justify-end rounded-2xl border-2 border-primary/70 bg-gradient-to-br from-primary/35 via-primary/10 to-transparent p-3 shadow-[0_0_24px_-8px_var(--color-primary)] transition-transform active:scale-[0.98]"
+            className="relative col-span-2 row-span-2 flex flex-col justify-end overflow-hidden rounded-2xl border-2 border-primary/70 bg-gradient-to-br from-primary/35 via-primary/10 to-transparent p-3 shadow-[0_0_24px_-8px_var(--color-primary)] transition-transform active:scale-[0.98]"
           >
-            <span className="text-2xl">⚔</span>
-            <span className="mt-1 text-lg font-black leading-none text-foreground">Campaign</span>
-            <span className="text-[11px] text-muted-foreground">
+            {/* Campaign tile art: the hero and his demon companion */}
+            <img
+              src={campaignArt}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/5" />
+            <span className="relative text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">⚔</span>
+            <span className="relative mt-1 text-lg font-black leading-none text-foreground drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">Campaign</span>
+            <span className="relative text-[11px] text-foreground/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
               28 levels · vault chests from Lv10
             </span>
           </Link>

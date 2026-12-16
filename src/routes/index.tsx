@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { NATIVE } from "@/lib/native";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
@@ -26,12 +26,52 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  // the app has no sign-in: progress lives on the device, so home is the main menu
+  // the app has no sign-in: progress lives on the device; home is the "Enter the Hollow" title screen
   component: NATIVE ? NativeHome : IntroScreen,
 });
 
+// The iOS app has no sign-in (progress lives on the device), so it shows the
+// original title art with the "Enter the Hollow" button, which opens the menu.
 function NativeHome() {
-  return <Navigate to="/menu" replace />;
+  const navigate = useNavigate();
+  const { profile } = useProfile();
+  return (
+    <main className="relative min-h-[100dvh] overflow-hidden bg-background">
+      <img
+        src={keyart.url}
+        alt="Chibi white-haired warrior resting on castle steps with his sword and a small demon companion"
+        width={1024}
+        height={1536}
+        className="absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/25 to-background" />
+
+      <div className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col justify-end px-6 pb-10">
+        <h1 className="sr-only">Hollow Run</h1>
+        <p className="text-center text-sm text-muted-foreground drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+          A stranded time-traveller hunting the shards of his wrecked ship.
+        </p>
+
+        <div className="mt-7 space-y-2">
+          <button
+            className="hr-btn hr-btn-primary w-full justify-center text-lg"
+            onClick={() => navigate({ to: "/menu" })}
+          >
+            Enter the Hollow
+          </button>
+          <p className="text-center text-[11px] text-muted-foreground">
+            Your progress is saved on this device.
+          </p>
+          {profile && (
+            <p className="pt-1 text-center font-mono text-[11px] text-muted-foreground">
+              Hero Lv. {profile.heroLevel} · {profile.coins}g · best savage wave{" "}
+              {profile.bestSavageWave ?? 0}
+            </p>
+          )}
+        </div>
+      </div>
+    </main>
+  );
 }
 
 function IntroScreen() {
