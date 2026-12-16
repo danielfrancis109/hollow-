@@ -39,7 +39,7 @@ Apple finishes processing (usually 10–30 minutes). Install TestFlight on your 
 
 **Promotional text (170 max):**
 Brave the Shadow Labyrinth, merge relics in the Hollow Bazaar and battle through 28 hand-painted
-campaign levels. Switch between the painted look and full 3D any time!
+campaign levels. Switch between the painted look and the original 2D any time!
 
 **Description:**
 Hollow Run is a touch-first chibi action RPG. Pick up your sword or bow and fight through waves of
@@ -52,7 +52,7 @@ rush, bomb…), smash cracked walls for shortcuts, hunt the shadows and earn thr
 🧩 HOLLOW BAZAAR — merge supplies into rare relics, serve VIP and express customers, and send
 your caravan to seven far-off markets.
 🦸 GROW YOUR HERO — level up, evolve through new forms, unlock weapons, companions and powers.
-🎨 TWO LOOKS — play in the hand-painted style or switch to the original full 3D game in one tap.
+🎨 TWO LOOKS — play in the hand-painted style or switch to the original 2D game in one tap.
 
 No account needed: your progress is saved on your device. No ads, no tracking.
 
@@ -86,6 +86,13 @@ Expected rating: **9+**.
 
 ## 7. What's New in This Version
 
+Version 1.1.1:
+
+> New app icon! The Style switch on the main menu now lets you play in the hand-painted look or
+> switch to the original 2D game any time. Bug fixes and polish.
+
+Previous (1.1), for reference:
+
 > A big update! Hollow Run now runs fully on your device and works offline. New hand-painted look
 > (switch back to classic 3D any time from the menu), a reworked Hollow Bazaar with VIP customers,
 > express orders and a caravan journey, and a Shadow Labyrinth packed with dashes, power-ups,
@@ -98,6 +105,6 @@ Expected rating: **9+**.
 ## 8. Review notes (App Review Information)
 
 > No login is required. Tap PLAY NOW, then Campaign to start. The Style switch on the main menu
-> swaps between the painted look and full 3D. All progress is stored locally on the device.
+> swaps between the painted look and the original 2D game. All progress is stored locally on the device.
 
 Sign-in required: **No**. Then press **Add for Review → Submit**.

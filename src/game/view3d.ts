@@ -21,8 +21,11 @@ const OLD_CAM = "hollow.cam3d";
 const DEFAULTS: PlayPrefs = { view: "hero", autoAim: true, autoFire: PAINTED };
 
 export function loadPrefs(): PlayPrefs {
+  // Only two looks exist: painted (fixed tilted painted camera) or, when the
+  // Style switch is on "Original 2D", the flat classic view. Any 3D view saved
+  // by older versions (hero / first person / overhead) is ignored.
   if (PAINTED) return { ...loadPrefsRaw(), view: "overhead" };
-  return loadPrefsRaw();
+  return { ...loadPrefsRaw(), view: "classic" };
 }
 
 function loadPrefsRaw(): PlayPrefs {
@@ -68,5 +71,5 @@ const ALL_VIEWS: { id: ViewMode; name: string; desc: string }[] = [
   { id: "classic", name: "Original 2D", desc: "The original flat game" },
 ];
 
-/** the painted build has one fixed view, so it offers no choice */
-export const VIEW_CHOICES = PAINTED ? [] : ALL_VIEWS;
+/** each look has one fixed view, so Settings offers no camera/view choice */
+export const VIEW_CHOICES: typeof ALL_VIEWS = [];

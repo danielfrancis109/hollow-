@@ -118,13 +118,13 @@ function TitleScreen() {
           </div>
         </section>
 
-        {/* pick the look: the painted Hollow Run Hero or the original 3D game */}
+        {/* pick the look: the painted Hollow Run Hero or the original 2D game */}
         <div className="mt-3 flex items-center gap-2" role="group" aria-label="Game style">
           <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Style</span>
           <div className="flex flex-1 rounded-full border border-border/70 bg-card/70 p-0.5">
             {([
               [true, "🎨 Painted"],
-              [false, "🧊 Original 3D"],
+              [false, "🕹 Original 2D"],
             ] as const).map(([p, label]) => (
               <button
                 key={label}

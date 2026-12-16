@@ -26,9 +26,11 @@ npm run dev
 This repo holds both versions of the game in one codebase:
 
 - **Hollow Run Hero (painted 2.5D)** is the default. `npm run dev` and `npm run build` give you this one.
-- **Hollow Run (original 3D)** is one tap away: the **Style** switch on the main menu flips between
-  🎨 Painted and 🧊 Original 3D (the page reloads; the choice is remembered). You can also link straight
-  to it with `?look=3d`. Set `VITE_PAINTED=0` at build time to make 3D the default instead.
+- **Hollow Run (original 2D)** is one tap away: the **Style** switch on the main menu flips between
+  🎨 Painted and 🕹 Original 2D, the original flat top-down game (the page reloads; the choice is
+  remembered). You can also link straight to it with `?look=2d` (an old `?look=3d` link opens
+  Original 2D too). These are the only two looks: there is no 3D view and no camera picker in
+  Settings. Set `VITE_PAINTED=0` at build time to make Original 2D the default instead.
 
 ## iOS app (App Store)
 
