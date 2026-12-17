@@ -70,13 +70,9 @@ final class HollowAds: NSObject, FullScreenContentDelegate {
         guard !booted else { return }
         booted = true
         await requestTracking()
-        MobileAds.shared.start { [weak self] _ in
-            Task { @MainActor in
-                guard let self else { return }
-                self.sdkReady = true
-                self.preload()
-            }
-        }
+        _ = await MobileAds.shared.start()
+        sdkReady = true
+        preload()
     }
 
     /// The prompt only appears while the app is active. A short pause on the
