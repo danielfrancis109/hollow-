@@ -5,6 +5,7 @@ import { BUFFS, BUFF_IDS, ALL_BUFF_IDS, RARE_BUFF_IDS, type BuffId } from "./buf
 import { PERKS, emptyPerks, perkById, type PerkId } from "./perks";
 import { evolutionFor, type EvolutionDef } from "./evolutions";
 import { playSfx, weaponSfx } from "./sfx";
+import { showDeathAd } from "../lib/ads";
 import { relicEffects, type RelicEffects } from "./relics";
 import { mergeVaultPerks } from "./vault";
 import { COMPANIONS, COMPANION_IDS, type CompanionId } from "./companions";
@@ -5760,6 +5761,8 @@ export class Game {
   private end(win: boolean) {
     if (this.over) return;
     this.over = true;
+    // Loss only. A clear is not "after death", and a missing ad must not delay this screen.
+    if (!win) showDeathAd();
     // run objectives pay out in gold when the run finishes
     if (this.endless) {
       for (const o of this.objectives) {
