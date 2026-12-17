@@ -107,16 +107,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/keys"
           printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
 
-      # Sign the archive with automatic development signing. Do not pass
-      # CODE_SIGN_IDENTITY here: that override is applied to SwiftPM targets
-      # too, and Automatic targets (App, CapApp-SPM, GoogleMobileAds) reject
-      # a manual Apple Distribution identity. Signing must stay enabled so
-      # Xcode re-signs the embedded GoogleMobileAds and UserMessagingPlatform
-      # frameworks instead of leaving Google's signature in the bundle.
-      # exportArchive below replaces the development signature with the App
-      # Store distribution certificate. A generic iOS archive does not need
-      # a registered device.
-      - name: Archive (signed with your team)
+      # Archive unsigned. This team has no registered devices, so automatic
+      # development signing cannot create a profile. exportArchive only
+      # re-signs nested code that already has a signature, so the next step
+      # ad-hoc signs the embedded frameworks (Google's signature is not one
+      # export will replace) and then the app. Export then re-signs all of
+      # it with the cloud-managed distribution certificate.
+      - name: Archive (unsigned)
         run: |
           BUILD_NUMBER=$(date -u +%Y%m%d%H%M)
           echo "Version $APP_VERSION, build $BUILD_NUMBER"
@@ -132,24 +129,33 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
             MARKETING_VERSION="$APP_VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             archive
 
-      # Diagnostic only. These frameworks are development-signed in the
-      # archive; exportArchive applies the distribution signature.
-      - name: Log embedded framework signatures
+      # Inside-out ad-hoc signature so exportArchive sees signed nested code
+      # and replaces it with the distribution signature.
+      - name: Ad-hoc sign the archive
         run: |
           app="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
-          for fw in GoogleMobileAds UserMessagingPlatform; do
-            path="$app/Frameworks/$fw.framework"
-            echo "=== $fw ==="
-            if [ -d "$path" ]; then
-              codesign -dv --verbose=4 "$path" 2>&1 || true
-            else
-              echo "$fw.framework was not embedded"
-            fi
+          shopt -s nullglob
+          for nested in "$app/Frameworks/"*.framework "$app/Frameworks/"*.dylib; do
+            echo "Ad-hoc signing $nested"
+            codesign --force --sign - --timestamp=none "$nested"
+          done
+          entitlements="ios/App/App/App.entitlements"
+          if [ -f "$entitlements" ]; then
+            codesign --force --sign - --timestamp=none --entitlements "$entitlements" "$app"
+          else
+            codesign --force --sign - --timestamp=none "$app"
+          fi
+          for fw in "$app/Frameworks/"*.framework; do
+            echo "=== $(basename "$fw") ==="
+            codesign -dv --verbose=4 "$fw" 2>&1 || true
           done
 
       - name: Upload to App Store Connect
