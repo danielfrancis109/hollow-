@@ -6,6 +6,7 @@ import { ENEMIES } from "./config";
 import { ABILITIES, type AbilityDef } from "./abilities";
 import { getSprite } from "./sprites";
 import { playSfx } from "./sfx";
+import { showDeathAd } from "../lib/ads";
 
 export const GW = 15; // odd — compact maze so a lap doesn't drag
 export const GH = 19; // odd
@@ -1405,7 +1406,11 @@ export class Labyrinth {
       this.updateArena(dt);
     }
 
-    if (this.hp <= 0) this.finish();
+    if (this.hp <= 0) {
+      // Quit from the pause menu also calls finish(), and that is not a death.
+      if (!this.over) showDeathAd();
+      this.finish();
+    }
   }
 
   private updateHero(dt: number) {

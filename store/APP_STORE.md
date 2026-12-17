@@ -54,14 +54,14 @@ your caravan to seven far-off markets.
 🦸 GROW YOUR HERO — level up, evolve through new forms, unlock weapons, companions and powers.
 🎨 TWO LOOKS — play in the hand-painted style or switch to the original 2D game in one tap.
 
-No account needed: your progress is saved on your device. No ads, no tracking.
+No account needed: your progress is saved on your device. A full-screen ad may appear after you die.
 
 **Keywords (100 max):**
 rpg,action,chibi,hero,dungeon,maze,labyrinth,merge,survival,roguelike,sword,bow,boss,fantasy
 
 **Category:** Games → Action (secondary: Role Playing)
-**Support URL / Marketing URL:** your website
-**Privacy Policy URL:** https://claude.ai/artifact/NUPi6tGZ58ojbDisY86AAm (open it, Share → make it public first). The same page is in `store/privacy-policy.html` if you would rather host it on your own website.
+**Support URL / Marketing URL:** https://infinitybuilds.download/ (this is the seller URL on the live listing, and the host AdMob checks for `app-ads.txt`)
+**Privacy Policy URL:** https://claude.ai/artifact/NUPi6tGZ58ojbDisY86AAm (open it, Share → make it public first). The same page is in `store/privacy-policy.html` if you would rather host it on your own website. Update whichever page is live so it matches the ads disclosure below — the old text says the app has no ads.
 **Copyright:** 2026 (your name or company)
 
 ## 4. Screenshots
@@ -74,9 +74,22 @@ Order: menu, battle, labyrinth, bazaar.
 
 ## 5. App Privacy (the questionnaire)
 
-- Do you or your third-party partners collect data from this app? **No** → "Data Not Collected".
+The iOS app shows a Google AdMob interstitial after the player dies and asks for App Tracking Transparency. Answer **Yes**, you or your third-party partners collect data. Then declare, matching `ios/App/App/PrivacyInfo.xcprivacy`:
 
-The app has no sign-in, no ads, no analytics and no tracking; all progress is stored on the device.
+- **Device ID** — used for tracking, linked to the user, purpose: third-party advertising (the advertising identifier, only if the player allows tracking).
+- **Product Interaction** — not linked, not used for tracking, purpose: third-party advertising (ad views and taps).
+- **Advertising Data** — not linked, not used for tracking, purpose: third-party advertising.
+- **Coarse Location** — not linked, not used for tracking, purpose: third-party advertising (AdMob can infer an approximate location from the IP address).
+
+Tracking: **Yes**. Third-party advertising partner: Google AdMob. Game progress is still only on the device. Confirm the answers against Google's current "Data disclosure for the Google Mobile Ads SDK" page before you submit, and publish the updated privacy policy.
+
+Do not put the app in the Kids category. The ad unit is not tagged for child-directed treatment.
+
+## 5b. Ads
+
+- Interstitial unit "Hollow Run — After Death" shows when a campaign, survival, savage, super savage, or trek run ends in death, and when the player dies in the Shadow Labyrinth. Leaving the labyrinth from the pause menu does not show an ad. A cleared level does not show an ad.
+- If the ad is not loaded, fails, or the AdMob frequency cap (1 impression per 3 minutes) blocks it, the death screen stays and Play again works immediately.
+- `app-ads.txt` is already served at https://infinitybuilds.download/app-ads.txt (`google.com, pub-3257271742977443, DIRECT, f08c47fec0942fa0`). The same file is `public/app-ads.txt` in this repo. AdMob crawls the seller URL above, not a different host.
 
 ## 6. Age rating questionnaire
 
@@ -106,5 +119,7 @@ Previous (1.1), for reference:
 
 > No login is required. Tap PLAY NOW, then Campaign to start. The Style switch on the main menu
 > swaps between the painted look and the original 2D game. All progress is stored locally on the device.
+> After the player dies, a full-screen ad may appear. If no ad is available, the death screen stays up
+> and Play again works immediately. Leaving the Shadow Labyrinth from the pause menu does not show an ad.
 
 Sign-in required: **No**. Then press **Add for Review → Submit**.
